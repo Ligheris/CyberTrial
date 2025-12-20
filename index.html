@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTrial - CTF Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🛡️ CyberTrial</div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a class="nav-link active" onclick="showSection('home')">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showSection('challenges')">Challenges</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" onclick="showSection('about')">About</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="header">
+                <h1>🛡️ CyberTrial</h1>
+                <p>Capture The Flag Challenge Platform</p>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="label">Completed</div>
+                        <div class="value" id="completedCount">0/10</div>
+                        <div class="player-name" id="playerNameDisplay" style="display: none;"></div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Total Points</div>
+                        <div class="value" id="totalPoints">0/2250</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 30px;">
+                <button class="btn btn-submit" style="font-size: 1.1em; padding: 15px 40px;" onclick="showSection('challenges')">
+                    Start Challenges →
+                </button>
+            </div>
+        </section>
+
+        <!-- Challenges Section -->
+        <section id="challenges" class="section">
+            <div class="header">
+                <h1>Challenges</h1>
+                <p>Complete all 10 levels to become a CyberTrial Champion</p>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="label">Completed</div>
+                        <div class="value" id="completedCount2">0/10</div>
+                        <div class="player-name" id="playerNameDisplay2" style="display: none;"></div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Total Points</div>
+                        <div class="value" id="totalPoints2">0/2250</div>
+                    </div>
+                </div>
+            </div>
+            <div id="levelsContainer"></div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="about-content">
+                <h2>About CyberTrial</h2>
+                <p>Welcome to CyberTrial, this is a CTF website made by a Vilniaus University Information Systems and Cybersecurity student.</p>
+
+                <h3>What is a CTF?</h3>
+                <p>Capture The Flag competitions are cybersecurity challenges where participants solve security-related puzzles to find hidden "flags" - special strings that prove you've successfully completed a challenge.</p>
+
+                <h3>How to Play</h3>
+                <p>Each challenge contains a description and an input field for your flag submission. Flags are case sensitive and follow the format: <code>CTF{flag_content_here}</code></p>
+                <p>Your progress is automatically saved on your local machine, so you can return at any time to continue where you left off. Just be careful not to delete your cache, as this will remove all of your progress.</p>
+
+                <h3>Good Luck!</h3>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hidden flag for Level 1 -->
+    <!-- CTF{welcome_to_cybertrial} -->
+
+    <!-- Completion Modal -->
+    <div id="completionModal" class="completion-modal">
+        <div class="modal-content">
+            <div class="trophy-icon">🏆</div>
+            <h2>Congratulations!</h2>
+            <p>You've completed all challenges and earned <strong>2250 points</strong>!</p>
+            <p>Enter your name to save your achievement:</p>
+            <input type="text" id="playerName" placeholder="Enter your name" maxlength="30">
+            <button class="btn btn-submit" onclick="registerPlayer()" style="width: 100%; margin-bottom: 10px;">Save Name</button>
+            <button class="btn" onclick="closeModal()" style="width: 100%; background: rgba(100, 255, 218, 0.2); color: #64ffda;">Skip</button>
+        </div>
+    </div>
+</body>
+</html>

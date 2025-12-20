@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /backup/
+
+# remember to delete this later, but I think "Robots_are_cool". I just don't like how the crawl everything.

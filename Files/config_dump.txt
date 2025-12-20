@@ -1,0 +1,7 @@
+[users]
+admin = 5f4dcc3b5aa765d61d8327deb882cf99
+backup = e10adc3949ba59abbe56e057f20f883e
+service = $2y$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36yZ6Yz2FQ7s2EwU5Yl2z0y
+
+[notes]
+passwords are securely stored

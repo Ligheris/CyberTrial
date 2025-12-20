@@ -1,0 +1,29 @@
+$stage1 = "U3RhZ2UgMSBpbml0aWFsaXppbmcgY29tbWFuZCBjaGFubmVs"
+$stage2 = "Q1RGe2Jhc2U2NF9pc19lYXN5fQ=="
+$fakeKey = "A9F3-77B2-DEAD-BEEF"
+
+function Invoke-PayloadLoader {
+    param($blob)
+
+    Write-Host "[*] Decoding payload..."
+    try {
+        $bytes = [System.Convert]::FromBase64String($blob)
+        $decoded = [System.Text.Encoding]::UTF8.GetString($bytes)
+        Write-Host "[+] Payload decoded: $decoded"
+    }
+    catch {
+        Write-Host "[!] Payload decoding failed"
+    }
+}
+
+function Connect-C2Server {
+    $c2 = "hxxp://malicious-update-server[.]net/api/v1/beacon"
+    Write-Host "[*] Attempting C2 connection to $c2"
+    Write-Host "[!] Connection failed (as expected)"
+}
+
+Write-Host "[*] Initializing loader with key $fakeKey"
+Invoke-PayloadLoader -blob $stage2
+Connect-C2Server
+
+Write-Host "[*] Execution complete. Nothing actually happened."
