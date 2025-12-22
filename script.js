@@ -12,7 +12,7 @@ const levels = [
                 title: "Basic Cryptography",
                 difficulty: "easy",
                 points: 150,
-                description: "Check this suspicious looking PowerShell script, maybe you will find something interesting.<br><br><a href='Files/Powershell_Script.txt' target='_blank' style='color: #64ffda; text-decoration: underline;'>🔗 Open Challenge File</a>",
+                description: "Check this suspicious looking PowerShell script, maybe you will find something interesting.<br><br><a href='Files/PowerShell_Script.txt' target='_blank' style='color: #64ffda; text-decoration: underline;'>🔗 Open Challenge File</a>",
                 flag: "CTF{base64_is_easy}",
             },
             {
@@ -354,5 +354,6 @@ const levels = [
             closeModal();
             displayPlayerName();
         }
+
 
         init();
